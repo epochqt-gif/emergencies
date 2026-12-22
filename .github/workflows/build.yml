@@ -22,7 +22,7 @@ jobs:
           done < <(find . -iname '*.zip')
           best=$( (grep -r --include=gradle.properties '^mod_version=' . /tmp/all || true) | sort -t= -k2 -V | tail -n1)
           if [ -z "$best" ]; then
-            echo "::error::No mod project found. Files in repo: $(ls | tr '\n' ' ')"
+            echo "::error::Mod zip missing. Upload epochoverlay-1.2.zip to this repo."
             exit 1
           fi
           echo "::notice::Building version ${best#*=}"
